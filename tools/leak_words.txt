@@ -1,0 +1,4 @@
+# Words that must never appear in the published demo, one per line.
+# The build fails if any of them is found. Replace these examples with your own.
+example-private-name
+example-project-codename

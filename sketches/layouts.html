@@ -1,0 +1,328 @@
+<title>Agent Office 配置草圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  /* Single committed look: an architect's white-card model on pale drafting board. */
+  :root{
+    --board:#eceff3; --card:#f8f9fb; --ink:#1b2230; --ink-2:#556071; --ink-3:#8a93a1; --line:#d4dae2;
+    --chief:#1d2430; --cfo:#2f7d5b; --personal:#7a5cc2; --family:#d9793b; --work:#2f64c8; --biz:#c2415a; --guest:#8a929e;
+    --pick:#2f64c8;
+    --display:"Familjen Grotesk","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    --body:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","Noto Sans TC",ui-monospace,Consolas,monospace;
+    color-scheme:light;
+  }
+  body{background:var(--board); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.65}
+  .wrap{max-width:1180px; margin:0 auto; padding:40px clamp(16px,4vw,40px) 72px; display:grid; gap:48px}
+  header{display:grid; gap:12px; max-width:44rem}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+  h1,h2,h3{font-family:var(--display); margin:0; text-wrap:balance; letter-spacing:-.01em}
+  h1{font-size:clamp(30px,4vw,44px); line-height:1.1; font-weight:700}
+  h2{font-size:26px; line-height:1.2; font-weight:700; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap}
+  h2 .tag{font-family:var(--mono); font-size:12px; font-weight:500; color:var(--ink-3); letter-spacing:.06em}
+  h3{font-size:13px; font-family:var(--mono); font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-bottom:4px}
+  p{margin:0}
+  .lede{color:var(--ink-2); max-width:40rem}
+
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--ink-2)}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .sw{width:11px; height:11px; border-radius:50%; display:inline-block}
+  .mk{font-family:var(--mono); font-size:11px; padding:1px 6px; border:1px solid var(--line); border-radius:3px; background:var(--card); color:var(--ink)}
+
+  .opt{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:28px; align-items:start; border-top:1px solid var(--line); padding-top:28px}
+  .opt.rec{border-top:2px solid var(--pick)}
+  .rec-badge{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--pick); padding:3px 8px; border-radius:3px}
+  .stage{background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; justify-content:center}
+  .stage svg{width:100%; height:auto; max-height:560px; display:block}
+  .notes{display:grid; gap:18px}
+  .notes .one{font-size:17px; font-weight:500; line-height:1.5}
+  .notes ul{margin:0; padding-left:1.1em; display:grid; gap:4px; color:var(--ink-2); font-size:14px}
+  .dist{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-2)}
+  .dist .bar{display:grid; grid-template-columns:repeat(3,22px); gap:3px}
+  .dist .bar i{height:6px; background:var(--line); border-radius:1px}
+  .dist .bar i.on{background:var(--ink)}
+
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:14px}
+  th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.06em; color:var(--ink-3); text-transform:uppercase}
+  tbody th{font-weight:500; color:var(--ink-2); white-space:nowrap}
+  tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
+  td.best{font-weight:700}
+  .col-rec{background:color-mix(in srgb,var(--pick) 6%,transparent)}
+
+  .verdict{display:grid; gap:12px; max-width:46rem}
+  .verdict p{color:var(--ink-2)}
+  .verdict strong{color:var(--ink)}
+  .next{font-family:var(--mono); font-size:13px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px}
+
+  @media (max-width:860px){ .opt{grid-template-columns:1fr} }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">agent-office · 配置草圖 · 2026-09-10</div>
+    <h1>辦公室要長什麼樣子？</h1>
+    <p class="lede">三種空間安排，裡面是同一批角色、同一套行為。草圖裡的狀態都是示範用的模擬資料：CFO 燈號、創業部桌上的灰塵、在你門口排隊的角色。實際畫面會照 PROJECT.md 的行為對照表變化。</p>
+    <div class="legend" aria-label="圖例">
+      <span><i class="sw" style="background:var(--chief)"></i>幕僚長／Nick</span>
+      <span><i class="sw" style="background:var(--cfo)"></i>CFO</span>
+      <span><i class="sw" style="background:var(--personal)"></i>個人部</span>
+      <span><i class="sw" style="background:var(--family)"></i>家庭部</span>
+      <span><i class="sw" style="background:var(--work)"></i>工作部</span>
+      <span><i class="sw" style="background:var(--biz)"></i>創業部</span>
+      <span><i class="sw" style="background:var(--guest)"></i>送信員、研究員</span>
+      <span><b class="mk" style="color:#e0453a">●</b>🔴 紅燈</span>
+      <span><b class="mk">▤</b>⚠️ 文件堆高</span>
+      <span><b class="mk" style="color:#a8977a">▬</b>停滯 14 天以上：積灰的桌子</span>
+      <span><b class="mk">!</b>等你處理</span>
+    </div>
+  </header>
+
+  <section class="opt">
+    <div class="stage"><svg id="svgA" role="img" aria-label="開放式大辦公室等角草圖"></svg></div>
+    <div class="notes">
+      <h2>A 開放式大辦公室 <span class="tag">OPEN FLOOR</span></h2>
+      <p class="one">一個大空間，各部門是一區區的桌子島，幕僚長坐在正中間。</p>
+      <div><h3>角色怎麼動</h3><ul><li>全員都看得到，走動路線最長，動畫最熱鬧</li><li>排隊的人直接走到你玻璃辦公室的門口</li></ul></div>
+      <div><h3>要注意</h3><ul><li>部門之間只靠地板顏色區分，個性比較弱</li><li>手機上會很擠</li></ul></div>
+      <div class="dist"><span>跟 venue 的差異</span><span class="bar"><i class="on"></i><i></i><i></i></span><span>小，一樣是單一大空間</span></div>
+    </div>
+  </section>
+
+  <section class="opt rec">
+    <div class="stage"><svg id="svgB" role="img" aria-label="部門隔間等角草圖"></svg></div>
+    <div class="notes">
+      <h2>B 部門隔間 <span class="tag">DIORAMA ROOMS</span> <span class="rec-badge">建議</span></h2>
+      <p class="one">像模型屋一樣切開牆面，每個部門一間自己的房間，中間一條走廊，幕僚長坐在走廊中央。</p>
+      <div><h3>角色怎麼動</h3><ul><li>每間房各有主題佈置：CFO 有圖表牆、家庭部有沙發、創業部有一台 3D 印表機</li><li>送信員從走廊一端推車進來，挨間發報告</li><li>部門出狀況時，整間房的燈光顏色會跟著變，最好辨識</li></ul></div>
+      <div><h3>要注意</h3><ul><li>建模量最大，每間房都要個別佈置</li><li>角色在房間之間走動要處理門的位置</li></ul></div>
+      <div class="dist"><span>跟 venue 的差異</span><span class="bar"><i class="on"></i><i class="on"></i><i></i></span><span>中到大，是可愛的模型屋，不是會場</span></div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="stage"><svg id="svgC" role="img" aria-label="樓層切面等角草圖"></svg></div>
+    <div class="notes">
+      <h2>C 樓層切面 <span class="tag">TOWER SECTION</span></h2>
+      <p class="one">一棟切開正面的大樓，一層樓一個部門，旁邊有一部電梯，會議室在頂樓。</p>
+      <div><h3>角色怎麼動</h3><ul><li>送信員、研究員搭電梯上下，垂直移動很有畫面</li><li>很適合做成捲動網頁：往下捲就一層層往下看</li><li>一樓大廳剛好保留給未來的接待員</li></ul></div>
+      <div><h3>要注意</h3><ul><li>一次看不到全部樓層的細節，每層都比較小</li><li>比較適合直式畫面，桌機寬螢幕兩側會留白</li></ul></div>
+      <div class="dist"><span>跟 venue 的差異</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>最大，垂直結構，完全不同</span></div>
+    </div>
+  </section>
+
+  <section class="verdict">
+    <h2>三種比一比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">A 開放式</th><th scope="col" class="col-rec">B 部門隔間</th><th scope="col">C 樓層切面</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">一眼看到全部</th><td class="best">最好</td><td class="col-rec">好</td><td>要捲動或旋轉</td></tr>
+          <tr><th scope="row">部門的個性</th><td>弱</td><td class="col-rec best">最強</td><td>中</td></tr>
+          <tr><th scope="row">狀態好不好認</th><td>中</td><td class="col-rec best">最好（整間房變色）</td><td>好（整層變色）</td></tr>
+          <tr><th scope="row">手機顯示</th><td>擠</td><td class="col-rec">可以</td><td class="best">最好</td></tr>
+          <tr><th scope="row">建模工作量</th><td class="best">最少</td><td class="col-rec">最多</td><td>中</td></tr>
+          <tr><th scope="row">跟 venue 的差異</th><td>小</td><td class="col-rec">中到大</td><td class="best">最大</td></tr>
+          <tr><th scope="row">之後放接待員</th><td>門口</td><td class="col-rec">走廊入口</td><td class="best">一樓大廳，最自然</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>建議選 B。</strong>你的人生辦公室本來就是「一個部門一份章程」，一間房對一個部門最直覺，狀態也最好認，而且模型屋的感覺跟 venue 的會場差很多。如果你比較想做成捲動式的網頁故事（像先前的拆車 demo），就選 C。</p>
+    <div class="next">下一步：你選一種，我接著做角色造型草圖，再做一個只有方塊的 3D 原型，確認動線和視角。</div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const K = { chief:'#1d2430', nick:'#1d2430', cfo:'#2f7d5b', personal:'#7a5cc2', family:'#d9793b', work:'#2f64c8', biz:'#c2415a', guest:'#8a929e' };
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const toHex = (a) => '#' + a.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const mix = (h, w, t) => { const a = hex(h), b = hex(w); return toHex(a.map((v, i) => v + (b[i] - v) * t)); };
+  const shade = (h, t) => mix(h, '#000000', t);
+  const tint = (h, t = 0.84) => mix(h, '#ffffff', t);
+
+  // ---------- scene helpers ----------
+  function Scene() { this.items = []; }
+  Scene.prototype.box = function (x, y, z, w, d, h, c, layer = 2, o = {}) { this.items.push({ t: 'box', x, y, z, w, d, h, c, layer, o }); return this; };
+  Scene.prototype.floor = function (x, y, w, d, c, z = 0, layer = 0) { return this.box(x, y, z - 0.1, w, d, 0.1, c, layer); };
+  Scene.prototype.wall = function (x, y, w, d, h, c = '#e3e7ec', layer = 1, z = 0, o = {}) {
+    if (w >= d) for (let i = 0; i < w - 1e-6; i += 1) this.box(x + i, y, z, Math.min(1, w - i), d, h, c, layer, o);
+    else for (let i = 0; i < d - 1e-6; i += 1) this.box(x, y + i, z, w, Math.min(1, d - i), h, c, layer, o);
+    return this;
+  };
+  Scene.prototype.glass = function (x, y, w, d, h, z = 0, layer = 2) { return this.wall(x, y, w, d, h, '#9fc3dd', layer, z, { glass: true }); };
+  Scene.prototype.desk = function (x, y, z = 0, o = {}, layer = 2) {
+    const top = o.dust ? '#d6cab4' : '#ffffff';
+    this.box(x, y, z, 1.1, 0.62, 0.72, top, layer);
+    this.box(x + 0.3, y + 0.08, z + 0.72, 0.5, 0.08, 0.34, '#2a2f38', layer);
+    if (o.papers) for (let i = 0; i < 4; i++) this.box(x + 0.62, y + 0.28, z + 0.72 + i * 0.09, 0.34, 0.26, 0.08, '#ffffff', layer);
+    if (o.lamp) this.items.push({ t: 'lamp', x: x + 0.15, y: y + 0.35, z: z + 0.72, layer });
+    return this;
+  };
+  Scene.prototype.char = function (x, y, c, z = 0, o = {}, layer = 2) { this.items.push({ t: 'char', x, y, z, c, o, layer }); return this; };
+  Scene.prototype.label = function (x, y, z, text) { this.items.push({ t: 'label', x, y, z, text, layer: 999 }); return this; };
+
+  // ---------- renderer ----------
+  const S = 24, C30 = 0.8660254;
+  function render(svg, scene) {
+    const pr = (x, y, z) => [(x - y) * C30 * S, ((x + y) * 0.5 - z) * S];
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const track = (p) => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); return p; };
+    const pts = (arr) => arr.map((p) => track(pr(...p))).map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    const depth = (it) => {
+      if (it.t === 'box') return it.x + it.w / 2 + it.y + it.d / 2 + it.z * 0.02;
+      if (it.t === 'char') return it.x + it.y + 0.4 + it.z * 0.02;
+      return it.x + it.y + it.z * 0.02 + 0.3;
+    };
+    const items = scene.items.slice().sort((a, b) => a.layer - b.layer || depth(a) - depth(b));
+    const out = [];
+    for (const it of items) {
+      if (it.t === 'box') {
+        const { x, y, z, w, d, h, c, o } = it;
+        const glass = o.glass;
+        const f = (col) => (glass ? `fill="${col}" fill-opacity="0.28"` : `fill="${col}"`);
+        const st = glass ? 'stroke="#6f93b0" stroke-opacity="0.55"' : `stroke="${shade(c, 0.32)}" stroke-opacity="0.35"`;
+        out.push(`<polygon points="${pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]])}" ${f(shade(c, 0.1))} ${st} stroke-width="0.6" stroke-linejoin="round"/>`);
+        out.push(`<polygon points="${pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]])}" ${f(shade(c, 0.2))} ${st} stroke-width="0.6" stroke-linejoin="round"/>`);
+        out.push(`<polygon points="${pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]])}" ${f(c)} ${st} stroke-width="0.6" stroke-linejoin="round"/>`);
+      } else if (it.t === 'char') {
+        const { x, y, z, c, o } = it, s = 0.34, h = o.sleep ? 0.3 : 0.52;
+        out.push(`<polygon points="${pts([[x + s, y, z], [x + s, y + s, z], [x + s, y + s, z + h], [x + s, y, z + h]])}" fill="${shade(c, 0.12)}"/>`);
+        out.push(`<polygon points="${pts([[x, y + s, z], [x + s, y + s, z], [x + s, y + s, z + h], [x, y + s, z + h]])}" fill="${shade(c, 0.25)}"/>`);
+        out.push(`<polygon points="${pts([[x, y, z + h], [x + s, y, z + h], [x + s, y + s, z + h], [x, y + s, z + h]])}" fill="${c}"/>`);
+        const hp = track(pr(x + s / 2 + (o.sleep ? 0.25 : 0), y + s / 2, z + h + 0.2));
+        out.push(`<circle cx="${hp[0].toFixed(1)}" cy="${hp[1].toFixed(1)}" r="${(0.2 * S).toFixed(1)}" fill="${mix(c, '#f1d9c6', 0.55)}" stroke="${shade(c, 0.3)}" stroke-width="0.8"/>`);
+        if (o.sleep) out.push(`<text x="${(hp[0] + 8).toFixed(1)}" y="${(hp[1] - 9).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#556071">z z</text>`);
+        if (o.sign) {
+          const sp = track(pr(x + s / 2, y + s / 2, z + h + 1.0));
+          out.push(`<rect x="${(sp[0] - 9).toFixed(1)}" y="${(sp[1] - 9).toFixed(1)}" width="18" height="16" rx="2" fill="#ffffff" stroke="${c}" stroke-width="1.4"/><text x="${sp[0].toFixed(1)}" y="${(sp[1] + 3.5).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="${c}">!</text>`);
+        }
+      } else if (it.t === 'lamp') {
+        const p = track(pr(it.x, it.y, it.z + 0.35));
+        out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" fill="#e0453a" fill-opacity="0.18"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#e0453a"/>`);
+      } else if (it.t === 'label') {
+        const p = track(pr(it.x, it.y, it.z));
+        const txt = it.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        track([p[0] + txt.length * 12, p[1] - 14]);
+        out.push(`<g font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="700"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="#1b2230"/><text x="${(p[0] + 6).toFixed(1)}" y="${(p[1] - 5).toFixed(1)}" fill="#1b2230" stroke="#f8f9fb" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${txt}</text></g>`);
+      }
+    }
+    const pad = 16;
+    svg.setAttribute('viewBox', `${(x0 - pad).toFixed(0)} ${(y0 - pad).toFixed(0)} ${(x1 - x0 + pad * 2).toFixed(0)} ${(y1 - y0 + pad * 2).toFixed(0)}`);
+    svg.innerHTML = out.join('');
+  }
+
+  const WALL = '#e3e7ec', FLOOR = '#f4f6f9';
+
+  // ---------- A: open floor ----------
+  const A = new Scene();
+  A.floor(0, 0, 16, 12, FLOOR);
+  A.wall(0, -0.15, 16, 0.15, 2.4, WALL).wall(-0.15, 0, 0.15, 12, 2.4, WALL);
+  A.floor(0, 0, 4, 4, tint(K.nick, 0.9), 0.01, 0.5).desk(1.2, 1.3).char(1.6, 2.1, K.nick).glass(4, 0, 0.08, 4, 1.5).glass(0, 4, 2.8, 0.08, 1.5);
+  A.char(3.2, 4.7, K.family, 0, { sign: true });
+  A.floor(11.5, 0, 4.5, 5, '#e8ebf0', 0.01, 0.5).box(12.4, 1.6, 0, 2.6, 1.5, 0.72, '#ffffff').glass(11.5, 0, 0.08, 5, 1.5);
+  A.floor(5, 0.8, 3, 3, tint(K.cfo), 0.01, 0.5).desk(5.4, 1.2, 0, { papers: true }).desk(6.7, 1.2).char(5.8, 2.2, K.cfo);
+  A.floor(8.3, 0.8, 3, 3, tint(K.work), 0.01, 0.5).desk(8.6, 1.2).desk(9.9, 1.2).char(9.1, 2.2, K.work);
+  A.floor(6.5, 4.8, 3, 2.6, tint(K.chief, 0.88), 0.01, 0.5).desk(7.4, 5.4).char(7.8, 6.3, K.chief);
+  A.floor(0.8, 6.3, 3.2, 3, tint(K.personal), 0.01, 0.5).desk(1.3, 6.9).char(1.7, 7.8, K.personal).box(3.2, 6.6, 0, 0.5, 0.5, 0.9, '#8fb58c');
+  A.floor(4.5, 8, 3.4, 3, tint(K.family), 0.01, 0.5).box(4.9, 8.5, 0, 2.2, 0.8, 0.45, mix(K.family, '#ffffff', 0.55)).box(5.4, 9.7, 0, 1.0, 0.6, 0.35, '#ffffff');
+  A.floor(8.8, 6.3, 6.8, 5, tint(K.biz), 0.01, 0.5);
+  for (let i = 0; i < 5; i++) { A.desk(9.2 + i * 1.28, 7, 0, { dust: i === 3 }); A.desk(9.2 + i * 1.28, 9.2, 0, { dust: i === 1 }); }
+  A.char(10.1, 7.8, K.biz).char(11.5, 9.9, K.biz, 0, { sleep: true });
+  A.floor(0, 10, 2.6, 2, '#ebe5da', 0.01, 0.5).box(0.1, 10.2, 0, 0.6, 1.6, 0.9, '#ffffff').box(0.2, 10.4, 0.9, 0.35, 0.35, 0.4, '#2a2f38');
+  A.box(15, 10.6, 0, 0.8, 0.5, 0.5, K.guest).char(14.3, 10.7, K.guest);
+  A.box(0.02, 4.6, 0.8, 0.06, 1.4, 1.0, '#ffffff', 1).char(0.7, 5.1, K.guest);
+  A.label(1.5, 1.5, 2.2, 'Nick 辦公室').label(13.6, 2.2, 1.8, '會議室（董事會）').label(6.3, 1.8, 2.2, 'CFO').label(9.6, 1.8, 2.2, '工作部')
+   .label(8.0, 6.0, 1.9, '幕僚長').label(2.2, 7.6, 1.9, '個人部').label(5.8, 9.3, 1.6, '家庭部').label(12.4, 8.4, 2.0, '創業部（一個專案一張桌）')
+   .label(0.9, 10.9, 1.8, '茶水間').label(15.2, 10.8, 1.6, '送信員 08:00').label(0.4, 5.2, 2.3, '研究員（週一、四）').label(3.4, 4.9, 1.9, '等你處理');
+  render(document.getElementById('svgA'), A);
+
+  // ---------- B: diorama rooms ----------
+  const B = new Scene();
+  B.floor(0, 0, 20, 14, FLOOR);
+  B.wall(0, -0.15, 20, 0.15, 2.4, WALL).wall(-0.15, 0, 0.15, 14, 2.4, WALL);
+  const roomsTop = [[0, 4.5, K.nick, 0.9], [4.5, 9.5, K.cfo], [9.5, 14.5, K.work], [14.5, 20, '#9aa3b0', 0.86]];
+  roomsTop.forEach(([a, b, c, t]) => B.floor(a, 0, b - a, 6, tint(c, t || 0.84), 0.01, 0.5));
+  [4.5, 9.5, 14.5].forEach((x) => B.wall(x, 0, 0.12, 6, 1.2, WALL));
+  B.floor(0, 6, 20, 2, '#e9ecf1', 0.01, 0.5);
+  const roomsBot = [[0, 5, K.personal], [5, 10, K.family], [10, 17, K.biz], [17, 20, '#c9b89a', 0.8]];
+  roomsBot.forEach(([a, b, c, t]) => B.floor(a, 8, b - a, 6, tint(c, t || 0.84), 0.01, 0.5));
+  [5, 10, 17].forEach((x) => B.wall(x, 8, 0.12, 6, 1.2, WALL));
+  B.wall(0, 5.94, 2.8, 0.06, 0.35, WALL).wall(4.6, 5.94, 3.4, 0.06, 0.35, WALL).wall(9.6, 5.94, 3.4, 0.06, 0.35, WALL).wall(15.5, 5.94, 4.5, 0.06, 0.35, WALL);
+  B.wall(0, 8, 3.2, 0.06, 0.35, WALL).wall(5.1, 8, 3, 0.06, 0.35, WALL).wall(11.5, 8, 5.5, 0.06, 0.35, WALL).wall(18.4, 8, 1.6, 0.06, 0.35, WALL);
+  // Nick
+  B.desk(1.3, 2.2).char(1.7, 3.0, K.nick).box(3.4, 0.2, 0, 0.8, 0.4, 1.6, '#d7dce3');
+  B.char(3.3, 6.7, K.family, 0, { sign: true });
+  // CFO: chart wall + red lamp
+  B.box(5.4, 0.02, 0.9, 2.2, 0.06, 1.1, mix(K.cfo, '#ffffff', 0.35), 1).desk(6.2, 2.4, 0, { lamp: true }).char(6.6, 3.2, K.cfo);
+  // Work: two desks
+  B.desk(10.3, 1.8).desk(12.3, 1.8).char(10.7, 2.6, K.work).box(13.6, 3.6, 0, 0.6, 0.6, 1.0, '#8fb58c');
+  // Board room
+  B.box(15.6, 2.0, 0, 3.2, 1.6, 0.72, '#ffffff');
+  for (let i = 0; i < 3; i++) { B.box(15.9 + i * 1.05, 1.45, 0, 0.4, 0.4, 0.45, '#c9cfd8'); B.box(15.9 + i * 1.05, 3.75, 0, 0.4, 0.4, 0.45, '#c9cfd8'); }
+  // Hallway: chief hub, mail cart, researcher
+  B.desk(9.4, 6.5).char(9.8, 7.2, K.chief);
+  B.box(18.9, 6.6, 0, 0.8, 0.5, 0.5, K.guest).char(18.3, 6.7, K.guest);
+  B.box(0.02, 6.2, 0.8, 0.06, 1.5, 1.0, '#ffffff', 1).char(0.6, 7.0, K.guest);
+  // Personal: bookshelf + desk + plant
+  B.box(0.05, 9.0, 0, 0.45, 2.2, 1.6, '#b99b7a').desk(1.6, 10.2).char(2.0, 11.0, K.personal).box(3.8, 12.6, 0, 0.6, 0.6, 1.0, '#8fb58c');
+  // Family: sofa, table, photo wall (character is out, queuing)
+  B.box(5.6, 11.8, 0, 2.6, 0.9, 0.5, mix(K.family, '#ffffff', 0.5)).box(6.3, 10.4, 0, 1.2, 0.8, 0.35, '#ffffff').box(5.4, 9.0, 0, 0.5, 0.5, 0.8, '#8fb58c');
+  // Business: 10 desks, 3D printer, dust
+  for (let i = 0; i < 5; i++) { B.desk(10.4 + i * 1.3, 9.0, 0, { dust: i === 3 }); B.desk(10.4 + i * 1.3, 11.4, 0, { dust: i === 1 }); }
+  B.char(10.8, 9.8, K.biz).box(16.1, 13.0, 0, 0.7, 0.7, 0.9, '#3a3f48');
+  // Pantry
+  B.box(17.3, 12.6, 0, 2.5, 0.6, 0.9, '#ffffff').box(19.2, 12.65, 0.9, 0.35, 0.4, 0.4, '#2a2f38');
+  B.label(1.9, 2.3, 2.1, 'Nick 辦公室').label(6.8, 2.5, 2.2, 'CFO').label(11.4, 2.0, 2.1, '工作部').label(17.1, 2.8, 1.8, '會議室（董事會）')
+   .label(10.0, 6.9, 1.9, '幕僚長（走廊中央）').label(18.5, 6.8, 1.7, '送信員 08:00').label(0.3, 6.7, 2.4, '研究員').label(3.5, 6.8, 2.0, '等你處理')
+   .label(2.3, 10.4, 2.0, '個人部').label(7.0, 10.8, 1.5, '家庭部').label(13.2, 10.0, 2.0, '創業部').label(16.4, 13.3, 1.8, '3D 印表機').label(18.4, 12.8, 1.9, '茶水間');
+  render(document.getElementById('svgB'), B);
+
+  // ---------- C: tower section ----------
+  const C = new Scene();
+  const H = 3.2, FW = 9, FD = 6;
+  const lvl = (n) => n * 10;
+  for (let n = 0; n <= 5; n++) {
+    const z = n * H, L = lvl(n);
+    C.box(0, 0, z - 0.25, FW, FD, 0.25, n === 5 ? '#e9ecf1' : FLOOR, L);
+    if (n < 5) { C.wall(0, -0.15, FW, 0.15, H - 0.25, WALL, L + 1, z); C.wall(-0.15, 0, 0.15, FD, H - 0.25, WALL, L + 1, z); }
+  }
+  // L0 lobby
+  C.floor(0, 0, FW, FD, '#eef0f4', 0.01, lvl(0) + 0.5);
+  C.box(3.2, 2.4, 0, 2.2, 0.7, 0.95, '#ffffff', lvl(0) + 2).box(0.2, 0.3, 0, 0.6, 2.0, 0.9, '#ffffff', lvl(0) + 2);
+  C.box(6.4, 4.4, 0, 0.8, 0.5, 0.5, K.guest, lvl(0) + 2).char(5.8, 4.5, K.guest, 0, {}, lvl(0) + 2);
+  // L1 business
+  C.floor(0, 0, FW, FD, tint(K.biz), H + 0.01, lvl(1) + 0.5);
+  for (let i = 0; i < 5; i++) { C.desk(0.6 + i * 1.6, 1.0, H, { dust: i === 3 }, lvl(1) + 2); C.desk(0.6 + i * 1.6, 3.4, H, { dust: i === 1 }, lvl(1) + 2); }
+  C.char(1.0, 1.8, K.biz, H, {}, lvl(1) + 2);
+  // L2 work | CFO
+  C.floor(0, 0, 5, FD, tint(K.work), 2 * H + 0.01, lvl(2) + 0.5).floor(5, 0, 4, FD, tint(K.cfo), 2 * H + 0.01, lvl(2) + 0.5);
+  C.wall(5, 0, 0.12, FD, 1.1, WALL, lvl(2) + 1, 2 * H);
+  C.desk(0.8, 1.6, 2 * H, {}, lvl(2) + 2).desk(2.8, 1.6, 2 * H, {}, lvl(2) + 2).char(1.2, 2.4, K.work, 2 * H, {}, lvl(2) + 2);
+  C.desk(6.2, 2.0, 2 * H, { lamp: true }, lvl(2) + 2).char(6.6, 2.8, K.cfo, 2 * H, {}, lvl(2) + 2);
+  // L3 personal | family
+  C.floor(0, 0, 4.5, FD, tint(K.personal), 3 * H + 0.01, lvl(3) + 0.5).floor(4.5, 0, 4.5, FD, tint(K.family), 3 * H + 0.01, lvl(3) + 0.5);
+  C.wall(4.5, 0, 0.12, FD, 1.1, WALL, lvl(3) + 1, 3 * H);
+  C.box(0.1, 0.4, 3 * H, 0.45, 2.0, 1.5, '#b99b7a', lvl(3) + 2).desk(1.6, 2.4, 3 * H, {}, lvl(3) + 2).char(2.0, 3.2, K.personal, 3 * H, {}, lvl(3) + 2);
+  C.box(5.2, 3.8, 3 * H, 2.4, 0.9, 0.5, mix(K.family, '#ffffff', 0.5), lvl(3) + 2).box(5.8, 2.4, 3 * H, 1.1, 0.7, 0.35, '#ffffff', lvl(3) + 2);
+  // L4 chief + Nick
+  C.floor(0, 0, 4.2, FD, tint(K.nick, 0.9), 4 * H + 0.01, lvl(4) + 0.5).floor(4.2, 0, 4.8, FD, tint(K.chief, 0.88), 4 * H + 0.01, lvl(4) + 0.5);
+  C.glass(4.2, 0, 0.08, 3.6, 1.4, 4 * H, lvl(4) + 2);
+  C.desk(1.2, 1.8, 4 * H, {}, lvl(4) + 2).char(1.6, 2.6, K.nick, 4 * H, {}, lvl(4) + 2);
+  C.desk(5.8, 2.4, 4 * H, {}, lvl(4) + 2).char(6.2, 3.2, K.chief, 4 * H, {}, lvl(4) + 2);
+  C.char(3.6, 4.6, K.family, 4 * H, { sign: true }, lvl(4) + 2);
+  // Roof: board table
+  C.box(2.8, 2.0, 5 * H, 3.4, 1.6, 0.72, '#ffffff', lvl(5) + 2);
+  for (let i = 0; i < 3; i++) { C.box(3.1 + i * 1.1, 1.45, 5 * H, 0.4, 0.4, 0.45, '#c9cfd8', lvl(5) + 2); C.box(3.1 + i * 1.1, 3.75, 5 * H, 0.4, 0.4, 0.45, '#c9cfd8', lvl(5) + 2); }
+  // Elevator shaft + car carrying the researcher
+  C.box(FW + 0.1, 1.6, -0.25, 1.8, 2.2, 5 * H + 0.25, '#9fc3dd', 200, { glass: true });
+  C.box(FW + 0.2, 1.7, 2 * H, 1.6, 2.0, 0.08, '#c9cfd8', 201).char(FW + 0.8, 2.5, K.guest, 2 * H + 0.08, {}, 201);
+  C.label(4.3, 2.6, 1.6, '大廳（未來的接待員）').label(6.2, 4.6, 1.3, '送信員 08:00').label(2.6, 1.8, H + 1.6, '創業部')
+   .label(1.6, 2.2, 2 * H + 1.7, '工作部').label(6.8, 2.4, 2 * H + 1.7, 'CFO').label(2.2, 3.0, 3 * H + 1.6, '個人部').label(6.4, 3.4, 3 * H + 1.2, '家庭部')
+   .label(1.8, 2.4, 4 * H + 1.7, 'Nick').label(6.4, 2.8, 4 * H + 1.7, '幕僚長').label(3.9, 4.8, 4 * H + 1.9, '等你處理')
+   .label(4.4, 2.6, 5 * H + 1.3, '頂樓會議室（董事會）').label(FW + 1.0, 2.6, 2 * H + 1.5, '電梯：研究員');
+  render(document.getElementById('svgC'), C);
+})();
+</script>
